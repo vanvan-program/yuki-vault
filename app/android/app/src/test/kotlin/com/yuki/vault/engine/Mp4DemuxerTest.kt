@@ -178,7 +178,7 @@ class Mp4DemuxerTest {
 
     @Test
     fun parsesAnyRealSamplesProvided() {
-        val paths = System.getenv("XSAVER_REAL_MP4_ANY") ?: return
+        val paths = System.getenv("YUKI_VAULT_REAL_MP4_ANY") ?: return
         for (path in paths.split(';').map { it.trim() }.filter { it.isNotEmpty() }) {
             val f = File(path)
             if (!f.exists()) continue
@@ -201,7 +201,7 @@ class Mp4DemuxerTest {
 
     @Test
     fun parsesRealXAnimatedGifMp4WhenProvided() {
-        val path = System.getenv("XSAVER_REAL_MP4_3") ?: return
+        val path = System.getenv("YUKI_VAULT_REAL_MP4_3") ?: return
         val f = File(path)
         if (!f.exists()) return
         val track = Mp4Demuxer(f).parse()

@@ -64,7 +64,7 @@ jobs:
         id: ver
         working-directory: app
         run: |
-          VERSION=$(python -c "import re,pathlib;m=re.search(r'^version:\s*(\S+)',pathlib.Path('pubspec.yaml').read_text(),re.M);print(m.group(1))")
+          VERSION=$(python3 -c "import re,pathlib;m=re.search(r'^version:\s*(\S+)',pathlib.Path('pubspec.yaml').read_text(),re.M);print(m.group(1))")
           NAME=${VERSION%%+*}
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
 
@@ -100,11 +100,15 @@ jobs:
           TAG="${GITHUB_REF_NAME}"
           [ -n "${{ inputs.tag }}" ] && TAG="${{ inputs.tag }}"
           VERSION="${TAG#v}"
-          python - "$VERSION" <<'PY' >> "$GITHUB_OUTPUT"
+          python3 - "$VERSION" <<'PY' >> "$GITHUB_OUTPUT"
           import re, sys, pathlib
           version = sys.argv[1]
           text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
-          m = re.search(rf"^## \[{re.escape(version)}\].*?$(.*?)^## \[", text, re.M | re.S)
+          # 截到下一个 "## [" 小节或文件结尾（最后一个版本没有后继小节）
+          m = re.search(
+              rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)",
+              text, re.M | re.S,
+          )
           body = m.group(1).strip() if m else "详见 CHANGELOG.md"
           print("body<<EOF")
           print(body)

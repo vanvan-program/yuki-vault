@@ -10,7 +10,7 @@ import java.io.File
  */
 class RealSampleSmokeTest {
     @Test fun realDouyinPagesParse() {
-        val dir = System.getenv("XSAVER_DOUYIN_DIR") ?: return
+        val dir = System.getenv("YUKI_VAULT_DOUYIN_DIR") ?: return
         val files = File(dir).listFiles()?.filter { it.name.endsWith(".html") }.orEmpty()
         if (files.isEmpty()) return
         for (f in files) {
@@ -24,7 +24,7 @@ class RealSampleSmokeTest {
     }
 
     @Test fun realBilibiliResponsesParse() {
-        val dir = System.getenv("XSAVER_BILI_DIR") ?: return
+        val dir = System.getenv("YUKI_VAULT_BILI_DIR") ?: return
         val view = File(dir, "bv.json")
         val play = File(dir, "bp.json")
         if (!view.exists() || !play.exists()) return

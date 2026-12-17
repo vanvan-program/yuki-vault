@@ -90,7 +90,7 @@ class CsdParameterSetsTest {
 
     @Test
     fun realSampleCsdBuildsPrefixWhenProvided() {
-        val path = System.getenv("XSAVER_REAL_MP4_3") ?: return
+        val path = System.getenv("YUKI_VAULT_REAL_MP4_3") ?: return
         val f = File(path)
         if (!f.exists()) return
         val track = Mp4Demuxer(f).parse()

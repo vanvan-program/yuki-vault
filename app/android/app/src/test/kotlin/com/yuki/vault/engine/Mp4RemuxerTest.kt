@@ -178,7 +178,7 @@ class Mp4RemuxerTest {
 
     @Test
     fun remuxesRealFileWhenProvided() {
-        val paths = System.getenv("XSAVER_REAL_MP4_ANY") ?: return
+        val paths = System.getenv("YUKI_VAULT_REAL_MP4_ANY") ?: return
         for (path in paths.split(';').map { it.trim() }.filter { it.isNotEmpty() }) {
             val src = File(path)
             if (!src.exists()) continue

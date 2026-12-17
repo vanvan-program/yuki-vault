@@ -114,7 +114,7 @@ class Mp4ProbeTest {
         assertNotNull(info.headerHex)
     }
 
-    /** 设置环境变量 XSAVER_REAL_MP4 指向真实样本时，校验能从真实 X 动图 MP4 读出 200ms。 */
+    /** 设置环境变量 YUKI_VAULT_REAL_MP4 指向真实样本时，校验能从真实 X 动图 MP4 读出 200ms。 */
     @Test
     fun completeMp4WithFtypMoovMdatIsMarkedComplete() {
         val bytes = mp4(box("moov", mvhdV0(100, 20))) + box("mdat", ByteArray(32))
@@ -158,7 +158,7 @@ class Mp4ProbeTest {
 
     @Test
     fun readsDurationFromRealXAnimatedGifSampleWhenProvided() {
-        val path = System.getenv("XSAVER_REAL_MP4") ?: return
+        val path = System.getenv("YUKI_VAULT_REAL_MP4") ?: return
         val f = File(path)
         if (!f.exists()) return
         val info = Mp4Probe.inspect(f)
@@ -169,7 +169,7 @@ class Mp4ProbeTest {
 
     @Test
     fun realSecondSampleIsCompleteWhenProvided() {
-        val path = System.getenv("XSAVER_REAL_MP4_2") ?: return
+        val path = System.getenv("YUKI_VAULT_REAL_MP4_2") ?: return
         val f = File(path)
         if (!f.exists()) return
         val info = Mp4Probe.inspect(f)

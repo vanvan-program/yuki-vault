@@ -84,23 +84,15 @@ X 的动图视频使用 `ftyp iso5` 品牌，部分机型的系统解析器不�
 
 ## 运行与构建
 
-工具链装在仓库上一级的 `tools/` 目录，并已写入当前用户的 `JAVA_HOME`、`ANDROID_HOME`、`ANDROID_SDK_ROOT` 与 `Path`。旧终端需要先执行：
+需要 Flutter 3.50.3 / Dart 3.14.3、JDK 21 与 Android SDK 36，并确保 `flutter`、`java` 在 `Path` 中、`ANDROID_HOME` 指向 SDK。
 
-```powershell
-$tools = 'C:\Users\Administrator\WorkBuddy\2026-12-15-19-50-21\tools'
-$env:JAVA_HOME = "$tools\jdk-21"
-$env:ANDROID_HOME = "$tools\android-sdk"
-$env:ANDROID_SDK_ROOT = "$tools\android-sdk"
-$env:Path = "$tools\flutter\bin;$tools\jdk-21\bin;$tools\android-sdk\platform-tools;$env:Path"
-```
-
-```powershell
+```bash
 cd app
 flutter pub get
 flutter analyze
 flutter test
-flutter build apk --release                    # 产物 build\app\outputs\flutter-apk\app-release.apk
-cd android; .\gradlew.bat :app:testDebugUnitTest
+flutter build apk --release                    # 产物 build/app/outputs/flutter-apk/app-release.apk
+cd android && ./gradlew :app:testDebugUnitTest
 ```
 
 ### 网络镜像
