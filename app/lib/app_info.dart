@@ -4,5 +4,5 @@
 library;
 
 const String appName = 'Yuki Vault';
-const String appVersion = '1.0.0';
-const int appBuild = 10000;
+const String appVersion = '1.0.1';
+const int appBuild = 10001;

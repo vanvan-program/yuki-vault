@@ -99,6 +99,23 @@ cd android && ./gradlew :app:testDebugUnitTest
 
 Android 构建时 Maven 中央仓库出现过间歇性连接重置，`android/settings.gradle.kts` 已把阿里云镜像放在官方仓库之前，原仓库保留作回退。
 
+## 应用图标
+
+图标母版是 `app/assets/icon/yuki_vault_icon_master.png`（正方形，主体居中）。
+改完母版后在仓库根目录重新生成全套资源：
+
+```bash
+python scripts/make_icons.py
+```
+
+脚本会写出各密度的 `ic_launcher.png`（旧版方形图标）、
+`ic_launcher_background.png` 与 `ic_launcher_foreground.png`（自适应图标图层），
+以及 `mipmap-anydpi-v26/ic_launcher.xml`。
+
+自适应图标画布为 108dp，桌面只显示中间 72dp 并可能被裁成圆形，
+所以脚本按主体包围盒自动留白，主体始终落在直径 66dp 的安全区内。
+更换母版时若主体位置变化明显，需要同步调整脚本里的 `SUBJECT_BOX_2048`。
+
 ## 签名
 
 `app/android/key.properties` 指定密钥库文件与密码，两者都不入库。缺少该文件时构建会回退到调试签名，保证任何环境都能构建出可安装的包。
