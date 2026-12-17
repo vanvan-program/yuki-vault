@@ -103,7 +103,42 @@ Android 构建时 Maven 中央仓库出现过间歇性连接重置，`android/se
 
 `app/android/key.properties` 指定密钥库文件与密码，两者都不入库。缺少该文件时构建会回退到调试签名，保证任何环境都能构建出可安装的包。
 
-密钥库文件丢失后，已安装的应用无法覆盖升级，只能卸载重装。
+仓库里只有 `key.properties.template`，复制后填入实际密码即可。
+
+密钥库文件丢失后，已安装的应用无法覆盖升级，只能卸载重装，请务必另外备份。
+
+## 发布
+
+1. 更新版本号并填写变更说明：
+
+   ```bash
+   python scripts/bump_version.py patch    # 或 minor / major
+   ```
+
+   脚本会同步更新 `app/pubspec.yaml`、`app/lib/app_info.dart`，并在 `CHANGELOG.md` 顶部插入新版本小节。
+
+2. 提交改动并推送标签：
+
+   ```bash
+   git commit -am "release: v1.0.1"
+   git tag v1.0.1
+   git push origin main --tags
+   ```
+
+3. GitHub Actions 会自动构建安装包、创建 Release，并从 `CHANGELOG.md` 提取该版本的说明。
+
+### 让 Actions 产出正式签名的包
+
+需要在仓库 **Settings → Secrets and variables → Actions** 里配置四个 Secret：
+
+| Secret 名称 | 内容 |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | 密钥文件的 base64 编码 |
+| `ANDROID_KEY_ALIAS` | 密钥别名 |
+| `ANDROID_STORE_PASSWORD` | 密钥库密码 |
+| `ANDROID_KEY_PASSWORD` | 密钥密码 |
+
+未配置时工作流会构建出调试签名的包，仅供内测——那种包无法覆盖升级。
 
 ## 待验证
 
