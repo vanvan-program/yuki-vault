@@ -1,0 +1,24 @@
+name: yuki_vault
+description: "Yuki Vault - save authorized videos and GIFs from X, Douyin and Bilibili on Windows and Android."
+publish_to: 'none'
+
+# 版本号规则：<主版本>.<次版本>.<修订号>+<构建号>
+# 构建号由 scripts/bump_version.py 按 主*10000 + 次*100 + 修订 自动计算，
+# 保证语义版本递增时 Android versionCode 一定递增，可持续覆盖升级。
+version: 1.0.0+10000
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

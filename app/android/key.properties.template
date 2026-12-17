@@ -1,0 +1,11 @@
+# 正式发布签名配置。
+#
+# 本文件与密钥文件 yuki-vault-release.p12 都不入库（见仓库根 .gitignore）。
+# 使用前请把下面两处 <填入密钥库密码> 换成实际密码。
+#
+# 密钥文件丢失后，已安装的应用无法覆盖升级，只能让用户卸载重装。
+# 请务必把 yuki-vault-release.p12 和本文件另外备份到安全位置。
+storeFile=yuki-vault-release.p12
+storePassword=<填入密钥库密码>
+keyAlias=yuki-vault
+keyPassword=<填入密钥库密码>

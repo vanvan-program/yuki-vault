@@ -1,0 +1,33 @@
+# Flutter / Dart
+app/build/
+app/android/build/
+app/android/app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.pub-cache/
+app/coverage/
+app/.idea/
+app/*.iml
+app/android/*.iml
+app/android/local.properties
+app/android/.gradle/
+app/android/app/.cxx/
+
+# 构建产物（通过 GitHub Releases 分发，不入库）
+dist/
+
+# 签名密钥：绝不入库。丢失后无法覆盖升级已安装的应用
+app/android/key.properties
+*.jks
+*.keystore
+*.p12
+
+# Python（版本管理脚本）
+__pycache__/
+*.pyc
+
+# 编辑器与系统
+.vscode/
+.DS_Store
+Thumbs.db

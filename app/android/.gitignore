@@ -1,0 +1,15 @@
+# Gradle 本地缓存与构建产物
+/.gradle
+/captures/
+/local.properties
+GeneratedPluginRegistrant.java
+.cxx/
+
+# 签名密钥绝不入库。丢失后已安装的应用无法覆盖升级
+key.properties
+**/*.keystore
+**/*.jks
+**/*.p12
+
+# gradlew / gradlew.bat / gradle-wrapper.jar 刻意入库：
+# CI 直接调用 ./gradlew，需要它们在版本库里。

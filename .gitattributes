@@ -1,0 +1,28 @@
+# 统一换行符：仓库内一律 LF，检出到 Windows 时按平台转换
+* text=auto eol=lf
+
+# 脚本与工作流必须保持 LF，否则在 Linux 构建机上会报错
+*.sh text eol=lf
+gradlew text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# 二进制文件不做换行转换
+*.png binary
+*.jpg binary
+*.jar binary
+*.apk binary
+*.zip binary
+
+# 本地凭据与运行时产物不进入源码导出
+.env export-ignore
+.env.* export-ignore
+local.properties export-ignore
+key.properties export-ignore
+*.keystore export-ignore
+*.jks export-ignore
+*.p12 export-ignore
+*.pfx export-ignore
+*.pem export-ignore
+*.key export-ignore
+*.log export-ignore
